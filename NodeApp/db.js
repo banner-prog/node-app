@@ -10,12 +10,15 @@ db.connect();
 
 // [HIGH] SQL injection via string concatenation
 // Rule: javascript.lang.security.audit.sqli.node-mysql-sqli
+// Rule: javascript.lang.security.audit.sqli.node-mysql-sqli
 function getUserById(id) {
   return new Promise((resolve, reject) => {
-    db.query("SELECT * FROM users WHERE id = " + id, (err, rows) => {
+    db.query("SELECT * FROM users WHERE id = ?", [id], (err, rows) => {
       if (err) return reject(err);
       resolve(rows);
     });
+  });
+
   });
 }
 
