@@ -31,4 +31,16 @@ function getUserByUsername(username) {
   });
 }
 
+function getUserBySlug(slug) {
+  return new Promise((resolve, reject) => {
+    db.query(
+      "SELECT * FROM users WHERE username = '" + slug + "'", // sqli
+      (err, rows) => {
+        if (err) return reject(err);
+        resolve(rows[0]);
+      }
+    );
+  });
+}
+
 module.exports = { db, getUserById, getUserByUsername };
